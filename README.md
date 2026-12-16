@@ -1,6 +1,6 @@
-# Karaoke Remote
+# JanpengKaraoke
 
-Mobile remote control page for the **Karaoke-Youtube (My Version)** Chrome extension.
+Mobile remote control page for the **JanpengKaraoke** Chrome extension.
 
 Open it from the QR code in the extension toolbar, or with a room link:
 
