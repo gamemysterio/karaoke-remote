@@ -6,10 +6,10 @@
 <meta name="theme-color" content="#0f0f16">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A4%3C/text%3E%3C/svg%3E">
-<title>Karaoke Remote · รีโมทคาราโอเกะ</title>
-<meta name="description" content="รีโมทคาราโอเกะสำหรับส่วนขยาย Karaoke-Youtube: ค้นหาเพลง เพิ่มคิว ปรับคีย์ ตัดเสียงร้อง และคุมการเล่นจากมือถือผ่าน P2P">
+<title>JanpengKaraoke · รีโมทคาราโอเกะ</title>
+<meta name="description" content="JanpengKaraoke รีโมทคาราโอเกะ: ค้นหาเพลง เพิ่มคิว ปรับคีย์ ตัดเสียงร้อง และคุมการเล่นจากมือถือผ่าน P2P">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Karaoke Remote · รีโมทคาราโอเกะ">
+<meta property="og:title" content="JanpengKaraoke · รีโมทคาราโอเกะ">
 <meta property="og:description" content="สแกน QR จากหน้าจอ YouTube แล้วสั่งเพลง ปรับคีย์ ตัดเสียงร้องได้จากมือถือ">
 <meta name="twitter:card" content="summary">
 <style>
@@ -186,7 +186,7 @@
 <body>
 <div id="app">
   <header class="top">
-    <div class="brand">🎤 Karaoke Remote<small>รีโมทคาราโอเกะ</small></div>
+    <div class="brand">🎤 JanpengKaraoke<small>รีโมทคาราโอเกะ</small></div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
       <span class="room" id="roomPill">ห้อง <b id="roomCode">------------</b></span>
       <span class="conn" id="conn"><span class="dot"></span><span id="connText">กำลังเชื่อมต่อ…</span></span>
@@ -948,7 +948,7 @@ function boot() {
     return;
   }
   $("roomCode").textContent = roomId;
-  document.title = `Karaoke Remote · ห้อง ${roomId}`;
+  document.title = `JanpengKaraoke · ห้อง ${roomId}`;
   renderSearch();
   renderQueue();
   renderAudio();
