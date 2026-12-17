@@ -10981,6 +10981,8 @@ ${candidateLine}`;
       if (!bandSliders[i]) return;
       bandSliders[i].value = String(gains[i] || 0);
     });
+    bandVals.forEach(function (el, i) { el.textContent = formatEq(bandSliders[i].value); });
+    updatePresetVisual(gains.map(function (g, i) { return { gain: Number(g) || 0 }; }));
     sendEq();
   }
   if (btnSound) btnSound.onclick = openSound;
