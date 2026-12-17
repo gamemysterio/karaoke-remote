@@ -347,3 +347,41 @@ body:has(.modal-backdrop:not(.hidden), dialog[open]) { overflow: hidden; }
 #modal-vocal .swap-karaoke-banner { margin: 0; }
 #lyric-font { font: inherit; padding: 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); }
 #font-preview { text-align: center; margin-bottom: 12px; font-size: 24px; font-weight: 700; color: var(--accent); }
+
+/* --- Sound / equalizer slide-out panel (right side) --- */
+.sound-backdrop {
+  position: fixed; inset: 0; z-index: 6;
+  background: #08070dd9; backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity .2s ease;
+  display: none;
+}
+.sound-backdrop.hidden { display: none !important; }
+.sound-backdrop:not(.hidden) { display: grid; opacity: 1; place-items: start; }
+.sound-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 7;
+  width: min(360px, 96%); max-height: 100svh;
+  background: var(--panel); border-left: 1px solid var(--line);
+  display: flex; flex-direction: column;
+  transform: translateX(100%); transition: transform .25s ease;
+  overflow: auto; overscroll-behavior: contain;
+}
+.sound-panel.open { transform: translateX(0); }
+.sound-panel-head { display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; border-bottom: 1px solid var(--line); flex: none; }
+.sound-panel-title { font-size: 17px; font-weight: 700; color: var(--text); }
+.sound-volume-row { display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; border-bottom: 1px solid var(--line); flex: none; }
+.sound-volume-text { font-size: 15px; color: var(--text); flex: none; min-width: 110px; }
+.sound-volume-text strong { color: var(--accent); }
+.sound-eq-title { font-size: 12px; font-weight: 600; color: var(--muted);
+  padding: 12px 16px 8px; border-bottom: 1px solid var(--line); flex: none; text-transform: uppercase; letter-spacing: .06em; }
+.sound-band-row { display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px; border-bottom: 1px solid var(--line); flex: none; }
+.sound-band-freq { font-size: 13px; color: var(--muted); flex: none; min-width: 52px; }
+.sound-band-row input[type=range] { flex: 1; min-width: 0; }
+.sound-band-db { font-size: 13px; color: var(--text); flex: none; min-width: 32px; text-align: right; }
+.sound-presets { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--line); flex: none; }
+.sound-actions { padding: 16px; border-top: 1px solid var(--line); flex: none; }
+@media (max-width: 520px) {
+  .sound-panel { width: 100%; }
+}
