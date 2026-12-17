@@ -10,8 +10,7 @@ https://gamemysterio.github.io/karaoke-remote/?room=ROOMID
 
 It connects directly to the YouTube tab through Trystero (Nostr relays, peer to peer),
 using the original remote interface. No server, no account, no analytics service.
-Nothing about your plays is sent anywhere except the Issue in this repository that the
-extension writes to.
+Nothing about your plays is sent anywhere except the `stats.json` file in this repository.
 
 Files:
 
@@ -21,6 +20,6 @@ Files:
   `remote.js`, so the page does not depend on a CDN.
 - `logo.png` and `record.svg` are the original artwork used by the page.
 - `.nojekyll` tells GitHub Pages to serve the files as they are.
-
-Play history is collected as comments on Issue #1 of this repository. The "สถิติ"
-link opens that issue, and "คู่มือ" opens the extension README in this repository.
+- `stats.json` holds the play statistics. The extension reads it and writes it back
+  through the GitHub API every time a song plays, so no GitHub Action is needed.
+  The "สถิติ" link opens that file, and "คู่มือ" opens the extension README.
