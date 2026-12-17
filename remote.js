@@ -10983,8 +10983,6 @@ ${candidateLine}`;
     });
     bandVals.forEach(function (el, i) { el.textContent = formatEq(bandSliders[i].value); });
     currentPreset = cardIndex == null ? -1 : cardIndex;
-    window.__debugCardIndex = cardIndex;
-    window.__debugPresetCalled = true;
     document.querySelectorAll(".sound-preset-card").forEach(function (c, idx) {
       if (idx === currentPreset) c.classList.add("selected");
       else c.classList.remove("selected");
@@ -11007,9 +11005,10 @@ ${candidateLine}`;
     el.addEventListener("pointerup", function () { soundDragging.delete("eq" + SOUND_BANDS[i].hz); debouncedEq(); });
     el.addEventListener("input", debouncedEq);
   });
-  presetCards.forEach(function (card, i) {
+  presetCards.forEach(function (card) {
+    var idx = Number(card.dataset.presetIndex || 0);
     card.onclick = function () {
-      applyEqPreset(SOUND_PRESETS[i].gains, i);
+      applyEqPreset(SOUND_PRESETS[idx].gains, idx);
     };
   });
   document.querySelectorAll("[data-eq-preset]").forEach(function (el) {
