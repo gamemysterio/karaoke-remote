@@ -1,82 +1,29 @@
-# JanpengKaraoke + รีโมทของคุณ gamemysterio
+# JanpengKaraoke
 
-**สถานะ: ขึ้น GitHub Pages และตั้งค่าส่วนขยายเรียบร้อยแล้วครับ**
+Mobile remote control page for the **JanpengKaraoke** Chrome extension.
 
-- หน้ารีโมท: https://gamemysterio.github.io/karaoke-remote/ (ต้องมี `?room=รหัสห้อง` ต่อท้ายเสมอ รหัสจะมาจาก QR ในส่วนขยาย)
-- repo: https://github.com/gamemysterio/karaoke-remote (สาธารณะ)
-- สถิติการเล่น: https://github.com/gamemysterio/karaoke-remote/blob/main/stats.json
+Open it from the QR code in the extension toolbar, or with a room link:
 
-## วิธีใช้งาน (เหลือขั้นตอนเดียว)
-
-1. เปิด `chrome://extensions` แล้วเปิด **Developer mode**
-2. กด **Load unpacked** แล้วเลือกโฟลเดอร์ `extension/` ในชุดนี้ (หรือแตก `dist/JanpengKaraoke.zip` แล้วเลือกโฟลเดอร์ที่แตกออกมา)
-   - ถ้าเคยลงส่วนขยายตัวเก่าอยู่ ให้ปิดหรือลบตัวเก่าก่อน เพื่อไม่ให้แถบเครื่องมือซ้อนกัน
-   - ถ้าเคยโหลดเวอร์ชันก่อนหน้านี้ไว้ ให้กดโหลดใหม่ (ไอคอนรีเฟรช) จากโฟลเดอร์ `extension/` นี้หรือซิปใหม่ เพื่อให้ใช้ตัวที่ส่งสถิติลง `stats.json`
-3. เปิด YouTube แล้วกดไอคอนส่วนขยายเพื่อเปิดคาราโอเกะ
-4. กดปุ่ม QR บนแถบเครื่องมือคาราโอเกะ แล้วสแกนด้วยมือถือ
-   หรือเปิด `https://gamemysterio.github.io/karaoke-remote/?room=รหัสห้อง`
-5. เปิดแท็บ `stats.json` ไว้ดูได้เลย พอเล่นเพลงถัดไป ตัวเลขจะเพิ่มให้เอง
-
-ในรีโมททำได้: ดูเพลงที่เล่นอยู่, เล่น/หยุด, ย้อนหรือข้าม 10 วินาที, เริ่มใหม่, ไปเพลงถัดไป,
-ค้นหาเพลงและเพลย์ลิสต์, เพิ่มเพลงหรือทั้งเพลย์ลิสต์เข้าคิว, ลบหรือย้ายเพลงขึ้นบน, ล้างคิว,
-ปรับคีย์ ±6 เซมิโทน, ปรับความเร็ว 0.5x ถึง 2.0x, เลือกวิธีตัดเสียงร้อง, สลับเวอร์ชันคาราโอเกะ,
-เปิดแถบ "ปรับเสียง" ทางขวาเพื่อปรับดังเบาและปรับแยกย่านเสียง (EQ 5 ย่าน: 60 Hz, 230 Hz, 900 Hz, 3.5 kHz, 12 kHz) มีโหมดเร็ว แบน เบส เสียงร้อง แหลม และรีเซ็ต
-ตั้งค่าเนื้อเพลง ซ่อน/แสดง และเลื่อน offset, บันทึก/เปิดเพลย์ลิสต์ .ykl
-
-## ในชุดนี้มีอะไร
-
-| ที่อยู่ | ใช้ทำอะไร |
-| --- | --- |
-| `extension/` | โฟลเดอร์ส่วนขยาย **JanpengKaraoke** ที่โหลดเข้า Chrome ได้เลย ตั้งค่าชื่อผู้ใช้และ token ไว้แล้ว |
-| `dist/JanpengKaraoke.zip` | ซิปส่วนขยายที่ตั้งค่าแล้วเช่นกัน |
-| `site/` | ไฟล์ที่อัปขึ้น repo `karaoke-remote` แล้ว (Pages ใช้ไฟล์ชุดนี้) |
-| `stats.json` | ไฟล์สถิติการเล่นที่อัปขึ้น repo แล้ว |
-| `dist/karaoke-remote-site.zip` | ซิปไฟล์เว็บรีโมท ไม่มี token อยู่ข้างใน |
-| `test/` | หน้าทดสอบในเครื่อง ไม่ได้อัปขึ้น GitHub |
-
-สิ่งที่แก้ในส่วนขยายเมื่อเทียบกับตัวเดิม:
-
-- `manifest.json`: เปลี่ยนชื่อส่วนขยายเป็น **JanpengKaraoke**, เอา `yt-karaoke-stats...workers.dev` ออก และเพิ่ม `https://api.github.com/*`
-- `background.js`: `REMOTE_BASE_URL` เป็น `https://gamemysterio.github.io/karaoke-remote`, เอา `STATS_BASE_URL` ออก, และ `deliverPlay` อัปเดตไฟล์ `stats.json` ใน repo ผ่าน GitHub API
-- `content-isolated.js` และ `content-main.js`: ไม่แก้ (คัดลอกมาทั้งไฟล์)
-- `icons/`: สร้างจากไอคอนเดิมที่ฝังในโค้ด
-
-หน้ารีโมทใช้ไฟล์หน้าตาและการทำงานเดิมทั้งหมด (`index.html`, `theme.css`, `remote.css`, `remote.js`, `logo.png`, `record.svg`) เปลี่ยนแค่ชื่อแบรนด์เป็น **JanpengKaraoke** และชี้ลิงก์สถิติ/คู่มือมาที่ repo นี้ ไม่มีลิงก์ไปเซิร์ฟเวอร์ของผู้เขียนเดิมหลงเหลือ
-
-ที่อยู่ repo และลิงก์ Pages ยังเป็น `karaoke-remote` เหมือนเดิม เพื่อให้ส่วนขยายที่โหลดไว้แล้วใช้ต่อได้ทันที
-
-## รูปแบบของ stats.json
-
-```json
-{
-  "updatedAt": "เวลาที่อัปเดตล่าสุด",
-  "totalPlays": 1,
-  "uniqueSongs": 1,
-  "songs": {
-    "videoId": { "title": "...", "channel": "...", "plays": 1, "firstPlayedAt": "...", "lastPlayedAt": "..." }
-  },
-  "recent": [ { "videoId": "...", "title": "...", "channel": "...", "playedAt": "..." } ]
-}
+```
+https://gamemysterio.github.io/karaoke-remote/?room=ROOMID
 ```
 
-- ทุกครั้งที่เล่นเพลง ส่วนขยายจะอ่าน `stats.json` ผ่าน GitHub API, บวกจำนวนเล่น, เพิ่มเพลงนั้นใน `songs` (นับรวมยอดเล่นต่อเพลง) และใส่ใน `recent` (เก็บล่าสุด 100 เพลง) แล้วเขียนกลับเป็น commit ใหม่บนสาขา `main`
-- ใช้ API โดยตรง จึงไม่ต้องตั้ง GitHub Actions หรือเก็บ workflow token เพิ่ม
-- ถ้าเน็ตหลุด ส่วนขยายจะเก็บรายการไว้ในเครื่องแล้วลองใหม่ทุก 5 นาทีจนกว่าจะสำเร็จ ถ้า token หมดสิทธิ์หรือถูกยกเลิกจะหยุดส่งรายการนั้น
-- ถ้าไม่ต้องการเก็บสถิติแล้ว ให้ลบ token ใน `background.js` ออกเป็นค่าว่าง ส่วนขยายจะเล่นต่อได้ปกติและไม่ส่งอะไรออกไป
-- สถิติเริ่มต้น 1 รายการย้ายมาจากคอมเมนต์ทดสอบเดิมใน Issue #1 ส่วน Issue #1 ไม่ได้ใช้เก็บสถิติแล้ว
+It connects directly to the YouTube tab through Trystero (Nostr relays, peer to peer),
+using the original remote interface. No server, no account, no analytics service.
+Nothing about your plays is sent anywhere except the `stats.json` file in this repository.
 
-## ความปลอดภัยของ token
+Files:
 
-- token อยู่ใน `extension/background.js` บนเครื่องคุณ และใน OpenBot Vault เท่านั้น ไม่ได้อยู่ใน repo GitHub
-- **อย่าอัปโหลด `background.js` หรือ `extension/` ขึ้น repo สาธารณะ** และอย่าแชร์ซิปส่วนขยายให้คนอื่น
-- token นี้เป็นแบบ classic สิทธิ์ `repo` ใช้ได้ทั้งตั้งค่าและเขียน `stats.json` ถ้าต้องการจำกัดสิทธิ์แคบลงภายหลัง ให้สร้าง fine-grained token ที่เลือกเฉพาะ repo `karaoke-remote` และให้สิทธิ์ Contents Read and write แล้วเอามาแทนค่าใน `GITHUB_TOKEN`
-- ถ้า token หลุด ให้ไป Revoke ที่ https://github.com/settings/tokens แล้วสร้างใหม่ (token เก่าที่เห็นในไฟล์ก่อนหน้าถือว่าหลุดแล้ว ควรสร้างใหม่)
-- ห้องคาราโอเกะใช้รหัส 8 ตัว ใครมีลิงก์ที่มีรหัสห้องจะควบคุมได้ ถ้าไม่ใช้แล้วให้ปิดคาราโอเกะ
-
-## ที่ทดสอบไปแล้ว
-
-- หน้ารีโมทใช้ไฟล์ต้นฉบับทั้งชุด ปรับแค่แบรนด์และลิงก์ ทดสอบกับหน้าจำลองส่วนขยาย: เชื่อมต่อในประมาณ 1.4 วินาที, ค้นหา, เพิ่มเข้าคิว, เล่น/หยุด, ปรับคีย์, ปรับความเร็ว, เปิดหน้าต่างตัดเสียงร้อง ทำงานถูกต้อง
-- อัปขึ้น GitHub Pages แล้ว ไฟล์ทั้งหมดโหลดได้ 200 OK และหน้ารีโมทจริงแสดงชื่อ JanpengKaraoke
-- ส่วนขยาย: ทดสอบ `deliverPlay` กับ GitHub API จริง เขียน `stats.json` สำเร็จ ยอดรวมและจำนวนเล่นต่อเพลงเพิ่มขึ้นครบ จากนั้นรีเซ็ตไฟล์กลับเหลือสถิติเดิม 1 รายการ (คอมเมนต์ใน Issue #1 ไม่เพิ่ม)
-- ทดสอบกรณีขัดข้องด้วย API จำลอง 19 กรณี ผ่านทั้งหมด: ไฟล์ยังไม่มี (สร้างใหม่), 409 ชนกันแล้วอ่านใหม่ลองอีกครั้ง, เน็ตหลุด/503/429 เก็บรายการไว้ลองใหม่ภายหลัง, 401/403/404/422 หยุดส่งรายการนั้น, ป้องกัน `recent` เกิน 100 รายการ
-- ยังไม่ได้ทดสอบใน Chrome จริงกับหน้า YouTube ในรอบนี้ เพราะเครื่องนี้ไม่ได้ลงส่วนขยายไว้ ให้ทดสอบขั้นตอนวิธีใช้งานข้อ 1 ถึง 4 ได้เลย
+- `index.html`, `theme.css`, `remote.css`, `remote.js` are the original remote
+  interface and logic, with the brand changed to JanpengKaraoke and the stats/guide
+  links pointed at this repository. Trystero and its relay list are bundled inside
+  `remote.js`, so the page does not depend on a CDN.
+- `logo.png` and `record.svg` are the original artwork used by the page.
+- `.nojekyll` tells GitHub Pages to serve the files as they are.
+- `stats.json` holds the play statistics. The extension reads it and writes it back
+  through the GitHub API every time a song plays, so no GitHub Action is needed.
+  The "สถิติ" link opens that file, and "คู่มือ" opens the extension README.
+- The remote has a slide-out sound panel on the right ("ปรับเสียง"): a volume slider
+  and a 5-band equalizer (60 Hz, 230 Hz, 900 Hz, 3.5 kHz, 12 kHz) with Flat / Bass /
+  Vocal / Treble presets. Settings are sent to the host computer and applied to the
+  actual YouTube audio, so they affect what you hear, not just the remote page.
