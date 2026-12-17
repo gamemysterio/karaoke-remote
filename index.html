@@ -181,8 +181,12 @@
           <button id="btn-sound-close" class="sm-icon-btn" aria-label="ปิด" data-en-aria-label="Close">✕</button>
           <span class="sound-panel-title" data-en="Sound / equalizer">ปรับเสียง</span>
         </div>
-        <div class="sound-volume-row">
-          <span class="sound-volume-text"><span data-en="Volume">ดังเบา</span> <strong id="val-volume">100%</strong></span>
+        <div class="sound-volume-section">
+          <div class="sound-volume-row">
+            <button id="btn-vol-down" class="sound-vol-btn" title="ลดเสียง" data-en-title="Volume down">−</button>
+            <span class="sound-volume-text"><span data-en="Volume">ดังเบา</span> <strong id="val-volume">100%</strong></span>
+            <button id="btn-vol-up" class="sound-vol-btn" title="เพิ่มเสียง" data-en-title="Volume up">+</button>
+          </div>
           <input type="range" id="sl-volume" min="0" max="200" step="1" value="100" aria-label="ดังเบาเสียง" data-en-aria-label="Volume" />
         </div>
         <div class="sound-eq-title"><span data-en="Equalizer">เครื่องปรับแยกย่านเสียง</span></div>
@@ -211,11 +215,47 @@
           <input type="range" id="sl-eq-12000" min="-12" max="12" step="1" value="0" aria-label="ปรับย่าน 12 กิโลเฮิรตซ์" data-en-aria-label="Adjust 12 kHz" />
           <strong id="val-eq-12000" class="sound-band-db">0 dB</strong>
         </div>
-        <div class="sound-presets">
-          <button class="chip-btn" data-eq-preset="0,0,0,0,0" data-en="Flat">แบน</button>
-          <button class="chip-btn" data-eq-preset="6,3,0,0,0" data-en="Bass">เบส</button>
-          <button class="chip-btn" data-eq-preset="0,0,3,4,0" data-en="Vocal">เสียงร้อง</button>
-          <button class="chip-btn" data-eq-preset="0,0,0,3,5" data-en="Treble">แหลม</button>
+        <div class="sound-preset-cards">
+          <button class="sound-preset-card" data-eq-preset="6,3,0,0,0">
+            <span class="sound-preset-title" data-en="เสียงค - แต่งหน้า">เสียงค - แต่งหน้า</span>
+            <span class="sound-preset-desc" data-en="เสียงคำให้การของพยาน">เสียงคำให้การของพยาน</span>
+          </button>
+          <button class="sound-preset-card" data-eq-preset="0,0,3,0,0">
+            <span class="sound-preset-title" data-en="เสียงก u">เสียงก u</span>
+            <span class="sound-preset-desc" data-en="เสียงเด็กเล่นในโรงเรียน">เสียงเด็กเล่นในโรงเรียน</span>
+          </button>
+          <button class="sound-preset-card" data-eq-preset="0,6,3,0,0">
+            <span class="sound-preset-title" data-en="เสียงพูด">เสียงพูด</span>
+            <span class="sound-preset-desc" data-en="เสียงกลาง 130-4,200 Hz">เสียงกลาง 130-4,200 Hz</span>
+          </button>
+          <button class="sound-preset-card" data-eq-preset="0,0,0,6,3">
+            <span class="sound-preset-title" data-en="เสียงสูง">เสียงสูง</span>
+            <span class="sound-preset-desc" data-en="เสียงกลาง 240-6,200 Hz">เสียงกลาง 240-6,200 Hz</span>
+          </button>
+          <button class="sound-preset-card" data-eq-preset="6,6,0,0,0">
+            <span class="sound-preset-title" data-en="เสียงเบส">เสียงเบส</span>
+            <span class="sound-preset-desc" data-en="เสียงเบสต่ำกว่า 250 Hz">เสียงเบสต่ำกว่า 250 Hz</span>
+          </button>
+          <button class="sound-preset-card" data-eq-preset="0,3,6,6,0">
+            <span class="sound-preset-title" data-en="เสียงทุ้ม">เสียงทุ้ม</span>
+            <span class="sound-preset-desc" data-en="เสียงกลาง 140-7,500 Hz">เสียงกลาง 140-7,500 Hz</span>
+          </button>
+          <button class="sound-preset-card" data-eq-preset="0,0,3,6,6">
+            <span class="sound-preset-title" data-en="เสียงกลางแหลม">เสียงกลางแหลม</span>
+            <span class="sound-preset-desc" data-en="เสียงมิดแหลมสูงกว่า 12 dB">เสียงมิดแหลมสูงกว่า 12 dB</span>
+          </button>
+          <button class="sound-preset-card" data-eq-preset="0,0,0,3,6">
+            <span class="sound-preset-title" data-en="เสียงแหลม">เสียงแหลม</span>
+            <span class="sound-preset-desc" data-en="เบื้องหลังเสียงโทรศัพท์">เบื้องหลังเสียงโทรศัพท์</span>
+          </button>
+          <button class="sound-preset-card" data-eq-preset="0,3,6,3,0">
+            <span class="sound-preset-title" data-en="EQ เพิ่มเสียงร้อง">EQ เพิ่มเสียงร้อง</span>
+            <span class="sound-preset-desc" data-en="เสียงกลาง 650 ถึง 2,600 Hz">เสียงกลาง 650 ถึง 2,600 Hz</span>
+          </button>
+          <button class="sound-preset-card" data-eq-preset="3,6,3,6,3">
+            <span class="sound-preset-title" data-en="EQ เสียง + EQ">EQ เสียง + EQ</span>
+            <span class="sound-preset-desc" data-en="เสียงกลาง + EQ">เสียงกลาง + EQ</span>
+          </button>
         </div>
         <div class="sound-actions">
           <button id="btn-sound-reset" data-en="Reset">รีเซ็ต</button>
