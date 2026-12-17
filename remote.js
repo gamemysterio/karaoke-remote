@@ -10900,13 +10900,28 @@ ${candidateLine}`;
   var bandVals = SOUND_BANDS.map(function (b) { return document.getElementById("val-eq-" + b.hz); });
   var btnSoundReset = document.getElementById("btn-sound-reset");
   var presetCards = document.querySelectorAll(".sound-preset-card");
+  var bandStrips = document.querySelectorAll(".sound-band-strip");
   var soundOpen = false;
   var soundDragging = new Set();
   var eqSendTimer = null;
   var currentPreset = null;
+  if (slVolume) fillRange(slVolume);
+  bandSliders.forEach(fillRange);
   function formatEq(value) {
     var v = Number(value);
     return (v > 0 ? "+" : "") + v + " dB";
+  }
+  function fillRange(el) {
+    var min = Number(el.min || 0), max = Number(el.max || 100);
+    var v = Number(el.value || min);
+    var pct = max === min ? 0 : (v - min) / (max - min) * 100;
+    if (min < 0) {
+      var mid = (0 - min) / (max - min) * 100;
+      if (v >= 0) el.style.background = "linear-gradient(to right, #161420 0%, #161420 " + mid + "%, var(--accent) " + mid + "%, var(--accent) " + pct + "%, #161420 " + pct + "%, #161420 100%)";
+      else el.style.background = "linear-gradient(to right, #161420 0%, #161420 " + pct + "%, var(--peach) " + pct + "%, var(--peach) " + mid + "%, #161420 " + mid + "%, #161420 100%)";
+    } else {
+      el.style.background = "linear-gradient(to right, var(--accent) 0%, var(--accent) " + pct + "%, #262631 " + pct + "%, #262631 100%)";
+    }
   }
   function syncSoundUI(status) {
     if (!status) return;
@@ -10914,12 +10929,15 @@ ${candidateLine}`;
       var v = Math.round(Number(status.volume) * 100);
       slVolume.value = String(Math.max(0, Math.min(200, v)));
       valVolume.textContent = slVolume.value + "%";
+      fillRange(slVolume);
     }
     if (status.eq) {
       status.eq.forEach(function (b, i) {
         if (!bandSliders[i] || soundDragging.has("eq" + b.hz)) return;
         bandSliders[i].value = String(Number(b.gain) || 0);
         bandVals[i].textContent = formatEq(bandSliders[i].value);
+        fillRange(bandSliders[i]);
+        if (bandStrips[i]) bandStrips[i].dataset.active = Number(b.gain) ? "1" : "0";
       });
       updatePresetVisual(status.eq);
     }
@@ -10983,6 +11001,10 @@ ${candidateLine}`;
       bandSliders[i].value = String(gains[i] || 0);
     });
     bandVals.forEach(function (el, i) { el.textContent = formatEq(bandSliders[i].value); });
+    SOUND_BANDS.forEach(function (b, i) {
+      fillRange(bandSliders[i]);
+      if (bandStrips[i]) bandStrips[i].dataset.active = Number(gains[i] || 0) ? "1" : "0";
+    });
     currentPreset = cardIndex == null ? -1 : cardIndex;
     document.querySelectorAll(".sound-preset-card").forEach(function (c, idx) {
       if (idx === currentPreset) c.classList.add("selected");
@@ -10998,13 +11020,14 @@ ${candidateLine}`;
   if (slVolume) {
     slVolume.addEventListener("pointerdown", function () { soundDragging.add("volume"); });
     slVolume.addEventListener("pointerup", function () { soundDragging.delete("volume"); sendVolume(); });
+    slVolume.addEventListener("input", function () { fillRange(slVolume); });
     slVolume.addEventListener("change", sendVolume);
   }
   bandSliders.forEach(function (el, i) {
     if (!el) return;
     el.addEventListener("pointerdown", function () { soundDragging.add("eq" + SOUND_BANDS[i].hz); });
     el.addEventListener("pointerup", function () { soundDragging.delete("eq" + SOUND_BANDS[i].hz); debouncedEq(); });
-    el.addEventListener("input", debouncedEq);
+    el.addEventListener("input", function () { fillRange(el); debouncedEq(); });
   });
   presetCards.forEach(function (card) {
     var idx = Number(card.dataset.presetIndex || 0);
@@ -11021,6 +11044,7 @@ ${candidateLine}`;
     applyEqPreset([0, 0, 0, 0, 0]);
     slVolume.value = "100";
     valVolume.textContent = "100%";
+    fillRange(slVolume);
     currentPreset = null;
     presetCards.forEach(function (c) { c.classList.remove("selected"); });
     sendVolume();
