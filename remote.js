@@ -10983,7 +10983,10 @@ ${candidateLine}`;
     });
     bandVals.forEach(function (el, i) { el.textContent = formatEq(bandSliders[i].value); });
     currentPreset = cardIndex == null ? -1 : cardIndex;
-    presetCards.forEach(function (c, idx) { c.classList.toggle("selected", idx === currentPreset); });
+    presetCards.forEach(function (c, idx) {
+      if (idx === currentPreset) c.classList.add("selected");
+      else c.classList.remove("selected");
+    });
     sendEq();
   }
   if (btnSound) btnSound.onclick = openSound;
