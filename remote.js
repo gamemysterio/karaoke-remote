@@ -10828,6 +10828,7 @@ ${candidateLine}`;
         speedLabelEl.textContent = `${rate.toFixed(1)}x`;
         syncVocalModalUI();
         syncLyricsModalUI();
+        syncSoundUI(st);
         const lrcCount = st.lyricsMeta?.lrcCount || 0;
         const ytCount = st.lyricsMeta?.ytCount || 0;
         setText(lyricsMetaInfo, `\u0E40\u0E1E\u0E25\u0E07\u0E19\u0E35\u0E49\u0E1E\u0E1A\u0E40\u0E19\u0E37\u0E49\u0E2D LRCLIB: ${lrcCount} \u0E1A\u0E23\u0E23\u0E17\u0E31\u0E14 | \u0E0B\u0E31\u0E1A YouTube: ${ytCount} \u0E1A\u0E23\u0E23\u0E17\u0E31\u0E14`, `LRCLIB: ${lrcCount} lines \xB7 YouTube: ${ytCount} lines`);
@@ -10867,7 +10868,108 @@ ${candidateLine}`;
     updateSearchMode();
   });
   renderQueue();
-  updateSearchMode();
+  updateSearchMode();  // ===== Sound / equalizer panel — slide out from the right =====
+  var SOUND_BANDS = [
+    { hz: 60, name: "\u0E19\u0E30\u0E23\u0E32\u0E14", en: "Sub bass" },
+    { hz: 230, name: "\u0E1B\u0E23\u0E31\u0E1A", en: "Bass" },
+    { hz: 900, name: "\u0E1E\u0E34\u0E21\u0E1E\u0E4C", en: "Mid" },
+    { hz: 3500, name: "\u0E41\u0E15\u0E48\u0E2D\u0E07\u0E23\u0E31\u0E1A", en: "Presence" },
+    { hz: 12000, name: "\u0E1E\u0E25\u0E32\u0E14", en: "Treble" }
+  ];
+  var soundDefaults = SOUND_BANDS.map(function (b) { return { hz: b.hz, gain: 0 }; });
+  var btnSound = document.getElementById("btn-sound");
+  var soundPanel = document.getElementById("sound-panel");
+  var soundBackdrop = document.getElementById("sound-backdrop");
+  var btnSoundClose = document.getElementById("btn-sound-close");
+  var slVolume = document.getElementById("sl-volume");
+  var valVolume = document.getElementById("val-volume");
+  var bandSliders = SOUND_BANDS.map(function (b) { return document.getElementById("sl-eq-" + b.hz); });
+  var bandVals = SOUND_BANDS.map(function (b) { return document.getElementById("val-eq-" + b.hz); });
+  var btnSoundReset = document.getElementById("btn-sound-reset");
+  var soundOpen = false;
+  var soundDragging = new Set();
+  var eqSendTimer = null;
+  function formatEq(value) {
+    var v = Number(value);
+    return (v > 0 ? "+" : "") + v + " dB";
+  }
+  function syncSoundUI(status) {
+    if (!status) return;
+    if (!soundDragging.has("volume") && status.volume != null) {
+      var v = Math.round(Number(status.volume) * 100);
+      slVolume.value = String(Math.max(0, Math.min(200, v)));
+      valVolume.textContent = slVolume.value + "%";
+    }
+    if (status.eq) {
+      status.eq.forEach(function (b, i) {
+        if (!bandSliders[i] || soundDragging.has("eq" + b.hz)) return;
+        bandSliders[i].value = String(Number(b.gain) || 0);
+        bandVals[i].textContent = formatEq(bandSliders[i].value);
+      });
+    }
+  }
+  function openSound() {
+    if (soundOpen) return;
+    soundOpen = true;
+    soundPanel.classList.add("open");
+    soundBackdrop.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+  function closeSound() {
+    if (!soundOpen) return;
+    soundOpen = false;
+    soundPanel.classList.remove("open");
+    soundBackdrop.classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+  function sendVolume() {
+    var v = Math.max(0, Math.min(200, Number(slVolume.value || 100))) / 100;
+    valVolume.textContent = slVolume.value + "%";
+    sendCommand({ type: "VOLUME", volume: v, ts: Date.now() });
+  }
+  function sendEq() {
+    var bands = SOUND_BANDS.map(function (b, i) {
+      return { hz: b.hz, gain: Number(bandSliders[i].value || 0) };
+    });
+    bandVals.forEach(function (el, i) { el.textContent = formatEq(bandSliders[i].value); });
+    sendCommand({ type: "EQ_CONFIG", bands: bands, ts: Date.now() });
+  }
+  function debouncedEq() {
+    if (eqSendTimer) clearTimeout(eqSendTimer);
+    eqSendTimer = setTimeout(sendEq, 120);
+  }
+  function applyEqPreset(gains) {
+    SOUND_BANDS.forEach(function (b, i) {
+      if (!bandSliders[i]) return;
+      bandSliders[i].value = String(gains[i] || 0);
+    });
+    sendEq();
+  }
+  if (btnSound) btnSound.onclick = openSound;
+  if (btnSoundClose) btnSoundClose.onclick = closeSound;
+  if (soundBackdrop) soundBackdrop.onclick = closeSound;
+  if (slVolume) {
+    slVolume.addEventListener("pointerdown", function () { soundDragging.add("volume"); });
+    slVolume.addEventListener("pointerup", function () { soundDragging.delete("volume"); sendVolume(); });
+    slVolume.addEventListener("change", sendVolume);
+  }
+  bandSliders.forEach(function (el, i) {
+    if (!el) return;
+    el.addEventListener("pointerdown", function () { soundDragging.add("eq" + SOUND_BANDS[i].hz); });
+    el.addEventListener("pointerup", function () { soundDragging.delete("eq" + SOUND_BANDS[i].hz); debouncedEq(); });
+    el.addEventListener("input", debouncedEq);
+  });
+  document.querySelectorAll("[data-eq-preset]").forEach(function (el) {
+    el.onclick = function () {
+      applyEqPreset(el.dataset.eqPreset.split(",").map(Number));
+    };
+  });
+  if (btnSoundReset) btnSoundReset.onclick = function () {
+    applyEqPreset([0, 0, 0, 0, 0]);
+    slVolume.value = "100";
+    valVolume.textContent = "100%";
+    sendVolume();
+  };
   initRemote();
 })();
 /*! Bundled license information:
