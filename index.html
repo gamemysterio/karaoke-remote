@@ -119,6 +119,10 @@
                 <line x1="2" y1="10" x2="6" y2="10"/>
               </svg><span data-en="Lyrics">เนื้อเพลง</span>
             </button>
+            <button id="btn-sound" class="setting-btn" style="grid-column: 1 / -1;" aria-label="ปรับเสียงและค่าเสียง" data-en-aria-label="Sound and equalizer" title="ปรับเสียงและเครื่องปรับแยกย่านเสียง" data-en-title="Sound / equalizer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="8" x2="18" y2="12"/><line x1="14" y1="4" x2="14" y2="16"/><line x1="10" y1="14" x2="10" y2="16"/><line x1="6" y1="10" x2="6" y2="16"/></svg><span data-en="Sound">ปรับเสียง</span>
+            </button>
           </div>
           <div id="lyrics-sync" class="lyrics-sync hidden" role="group" aria-label="ซิงก์เนื้อเพลง" data-en-aria-label="Lyrics timing">
             <span data-en="Lyrics sync">ซิงก์เนื้อเพลง</span>
@@ -171,6 +175,52 @@
           <div id="search-results"></div>
         </section>
       </main>
+      <div id="sound-backdrop" class="sound-backdrop hidden"></div>
+      <div id="sound-panel" class="sound-panel">
+        <div class="sound-panel-head">
+          <button id="btn-sound-close" class="sm-icon-btn" aria-label="ปิด" data-en-aria-label="Close">✕</button>
+          <span class="sound-panel-title" data-en="Sound / equalizer">ปรับเสียง</span>
+        </div>
+        <div class="sound-slider-group">
+          <div class="sound-slider-label"><span data-en="Volume">เสียง</span><strong id="val-volume">100%</strong></div>
+          <input type="range" id="sl-volume" min="0" max="200" step="1" value="100" aria-label="ดังเบาเสียง" data-en-aria-label="Volume" />
+        </div>
+        <div class="sound-eq-title"><span data-en="Equalizer">เครื่องปรับแยกย่านเสียง</span></div>
+        <div class="sound-band-row">
+          <span class="sound-band-label"><span data-en="60 Hz">60 Hz</span></span>
+          <input type="range" id="sl-eq-60" min="-12" max="12" step="1" value="0" aria-label="ปรับย่าน 60 ฮิรตซ์" data-en-aria-label="Adjust 60 Hz" />
+          <strong id="val-eq-60" class="sound-band-val">0 dB</strong>
+        </div>
+        <div class="sound-band-row">
+          <span class="sound-band-label"><span data-en="230 Hz">230 Hz</span></span>
+          <input type="range" id="sl-eq-230" min="-12" max="12" step="1" value="0" aria-label="ปรับย่าน 230 ฮิรตซ์" data-en-aria-label="Adjust 230 Hz" />
+          <strong id="val-eq-230" class="sound-band-val">0 dB</strong>
+        </div>
+        <div class="sound-band-row">
+          <span class="sound-band-label"><span data-en="900 Hz">900 Hz</span></span>
+          <input type="range" id="sl-eq-900" min="-12" max="12" step="1" value="0" aria-label="ปรับย่าน 900 ฮิรตซ์" data-en-aria-label="Adjust 900 Hz" />
+          <strong id="val-eq-900" class="sound-band-val">0 dB</strong>
+        </div>
+        <div class="sound-band-row">
+          <span class="sound-band-label"><span data-en="3.5 kHz">3.5 kHz</span></span>
+          <input type="range" id="sl-eq-3500" min="-12" max="12" step="1" value="0" aria-label="ปรับย่าน 3.5 กิโลเฮิรตซ์" data-en-aria-label="Adjust 3.5 kHz" />
+          <strong id="val-eq-3500" class="sound-band-val">0 dB</strong>
+        </div>
+        <div class="sound-band-row">
+          <span class="sound-band-label"><span data-en="12 kHz">12 kHz</span></span>
+          <input type="range" id="sl-eq-12000" min="-12" max="12" step="1" value="0" aria-label="ปรับย่าน 12 กิโลเฮิรตซ์" data-en-aria-label="Adjust 12 kHz" />
+          <strong id="val-eq-12000" class="sound-band-val">0 dB</strong>
+        </div>
+        <div class="sound-presets">
+          <button class="chip-btn" data-eq-preset="0,0,0,0,0" data-en="Flat">แบน</button>
+          <button class="chip-btn" data-eq-preset="6,3,0,0,0" data-en="Bass">เบส</button>
+          <button class="chip-btn" data-eq-preset="0,0,3,4,0" data-en="Vocal">เสียงร้อง</button>
+          <button class="chip-btn" data-eq-preset="0,0,0,3,5" data-en="Treble">แหลม</button>
+        </div>
+        <div class="sound-actions">
+          <button id="btn-sound-reset" data-en="Reset">ค่าเริ่มต้น</button>
+        </div>
+      </div>
     </div>
 
     <template id="search-mode-options">
