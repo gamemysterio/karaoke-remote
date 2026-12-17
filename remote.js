@@ -10976,13 +10976,14 @@ ${candidateLine}`;
     if (eqSendTimer) clearTimeout(eqSendTimer);
     eqSendTimer = setTimeout(sendEq, 120);
   }
-  function applyEqPreset(gains) {
+  function applyEqPreset(gains, cardIndex) {
     SOUND_BANDS.forEach(function (b, i) {
       if (!bandSliders[i]) return;
       bandSliders[i].value = String(gains[i] || 0);
     });
     bandVals.forEach(function (el, i) { el.textContent = formatEq(bandSliders[i].value); });
-    updatePresetVisual(gains.map(function (g, i) { return { gain: Number(g) || 0 }; }));
+    currentPreset = cardIndex == null ? -1 : cardIndex;
+    presetCards.forEach(function (c, idx) { c.classList.toggle("selected", idx === currentPreset); });
     sendEq();
   }
   if (btnSound) btnSound.onclick = openSound;
@@ -11003,7 +11004,7 @@ ${candidateLine}`;
   });
   presetCards.forEach(function (card, i) {
     card.onclick = function () {
-      applyEqPreset(SOUND_PRESETS[i].gains);
+      applyEqPreset(SOUND_PRESETS[i].gains, i);
     };
   });
   document.querySelectorAll("[data-eq-preset]").forEach(function (el) {
