@@ -10937,7 +10937,8 @@ ${candidateLine}`;
     if (matched === currentPreset) return;
     currentPreset = matched;
     presetCards.forEach(function (card, i) {
-      card.classList.toggle("selected", i === matched);
+      if (i === matched) card.classList.add("selected");
+      else card.classList.remove("selected");
     });
   }
   function openSound() {
