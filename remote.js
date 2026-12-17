@@ -10983,7 +10983,7 @@ ${candidateLine}`;
     });
     bandVals.forEach(function (el, i) { el.textContent = formatEq(bandSliders[i].value); });
     currentPreset = cardIndex == null ? -1 : cardIndex;
-    presetCards.forEach(function (c, idx) {
+    document.querySelectorAll(".sound-preset-card").forEach(function (c, idx) {
       if (idx === currentPreset) c.classList.add("selected");
       else c.classList.remove("selected");
     });
