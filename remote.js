@@ -10868,7 +10868,7 @@ ${candidateLine}`;
     updateSearchMode();
   });
   renderQueue();
-  updateSearchMode();  // ===== Sound / equalizer panel — slide out from the right =====
+  updateSearchMode();  // ===== Sound / equalizer panel — slide out from the right (matches image.png & image-2.png) =====
   var SOUND_BANDS = [
     { hz: 60, name: "\u0E19\u0E30\u0E23\u0E32\u0E14", en: "Sub bass" },
     { hz: 230, name: "\u0E1B\u0E23\u0E31\u0E1A", en: "Bass" },
@@ -10876,19 +10876,34 @@ ${candidateLine}`;
     { hz: 3500, name: "\u0E41\u0E15\u0E48\u0E2D\u0E07\u0E23\u0E31\u0E1A", en: "Presence" },
     { hz: 12000, name: "\u0E1E\u0E25\u0E32\u0E14", en: "Treble" }
   ];
-  var soundDefaults = SOUND_BANDS.map(function (b) { return { hz: b.hz, gain: 0 }; });
+  var SOUND_PRESETS = [
+    { gains: [6, 3, 0, 0, 0], label: "เสียงค - แต่งหน้า", desc: "เสียงคำให้การของพยาน" },
+    { gains: [0, 0, 3, 0, 0], label: "เสียงก u", desc: "เสียงเด็กเล่นในโรงเรียน" },
+    { gains: [0, 6, 3, 0, 0], label: "เสียงพูด", desc: "เสียงกลาง 130-4,200 Hz" },
+    { gains: [0, 0, 0, 6, 3], label: "เสียงสูง", desc: "เสียงกลาง 240-6,200 Hz" },
+    { gains: [6, 6, 0, 0, 0], label: "เสียงเบส", desc: "เสียงเบสต่ำกว่า 250 Hz" },
+    { gains: [0, 3, 6, 6, 0], label: "เสียงทุ้ม", desc: "เสียงกลาง 140-7,500 Hz" },
+    { gains: [0, 0, 3, 6, 6], label: "เสียงกลางแหลม", desc: "เสียงมิดแหลมสูงกว่า 12 dB" },
+    { gains: [0, 0, 0, 3, 6], label: "เสียงแหลม", desc: "เบื้องหลังเสียงโทรศัพท์" },
+    { gains: [0, 3, 6, 3, 0], label: "EQ เพิ่มเสียงร้อง", desc: "เสียงกลาง 650 ถึง 2,600 Hz" },
+    { gains: [3, 6, 3, 6, 3], label: "EQ เสียง + EQ", desc: "เสียงกลาง + EQ" }
+  ];
   var btnSound = document.getElementById("btn-sound");
   var soundPanel = document.getElementById("sound-panel");
   var soundBackdrop = document.getElementById("sound-backdrop");
   var btnSoundClose = document.getElementById("btn-sound-close");
   var slVolume = document.getElementById("sl-volume");
   var valVolume = document.getElementById("val-volume");
+  var btnVolDown = document.getElementById("btn-vol-down");
+  var btnVolUp = document.getElementById("btn-vol-up");
   var bandSliders = SOUND_BANDS.map(function (b) { return document.getElementById("sl-eq-" + b.hz); });
   var bandVals = SOUND_BANDS.map(function (b) { return document.getElementById("val-eq-" + b.hz); });
   var btnSoundReset = document.getElementById("btn-sound-reset");
+  var presetCards = document.querySelectorAll(".sound-preset-card");
   var soundOpen = false;
   var soundDragging = new Set();
   var eqSendTimer = null;
+  var currentPreset = null;
   function formatEq(value) {
     var v = Number(value);
     return (v > 0 ? "+" : "") + v + " dB";
@@ -10906,7 +10921,24 @@ ${candidateLine}`;
         bandSliders[i].value = String(Number(b.gain) || 0);
         bandVals[i].textContent = formatEq(bandSliders[i].value);
       });
+      updatePresetVisual(status.eq);
     }
+  }
+  function updatePresetVisual(eqGains) {
+    if (!eqGains || !eqGains.length) return;
+    var matched = -1;
+    SOUND_PRESETS.forEach(function (p, i) {
+      var match = true;
+      for (var j = 0; j < SOUND_BANDS.length; j++) {
+        if (Number(eqGains[j].gain || 0) !== p.gains[j]) { match = false; break; }
+      }
+      if (match) matched = i;
+    });
+    if (matched === currentPreset) return;
+    currentPreset = matched;
+    presetCards.forEach(function (card, i) {
+      card.classList.toggle("selected", i === matched);
+    });
   }
   function openSound() {
     if (soundOpen) return;
@@ -10926,6 +10958,12 @@ ${candidateLine}`;
     var v = Math.max(0, Math.min(200, Number(slVolume.value || 100))) / 100;
     valVolume.textContent = slVolume.value + "%";
     sendCommand({ type: "VOLUME", volume: v, ts: Date.now() });
+  }
+  function stepVolume(step) {
+    var v = Math.max(0, Math.min(200, Number(slVolume.value || 100) + step));
+    slVolume.value = String(v);
+    valVolume.textContent = v + "%";
+    sendVolume();
   }
   function sendEq() {
     var bands = SOUND_BANDS.map(function (b, i) {
@@ -10948,6 +10986,8 @@ ${candidateLine}`;
   if (btnSound) btnSound.onclick = openSound;
   if (btnSoundClose) btnSoundClose.onclick = closeSound;
   if (soundBackdrop) soundBackdrop.onclick = closeSound;
+  if (btnVolDown) btnVolDown.onclick = function () { stepVolume(-5); };
+  if (btnVolUp) btnVolUp.onclick = function () { stepVolume(+5); };
   if (slVolume) {
     slVolume.addEventListener("pointerdown", function () { soundDragging.add("volume"); });
     slVolume.addEventListener("pointerup", function () { soundDragging.delete("volume"); sendVolume(); });
@@ -10959,6 +10999,11 @@ ${candidateLine}`;
     el.addEventListener("pointerup", function () { soundDragging.delete("eq" + SOUND_BANDS[i].hz); debouncedEq(); });
     el.addEventListener("input", debouncedEq);
   });
+  presetCards.forEach(function (card, i) {
+    card.onclick = function () {
+      applyEqPreset(SOUND_PRESETS[i].gains);
+    };
+  });
   document.querySelectorAll("[data-eq-preset]").forEach(function (el) {
     el.onclick = function () {
       applyEqPreset(el.dataset.eqPreset.split(",").map(Number));
@@ -10968,6 +11013,8 @@ ${candidateLine}`;
     applyEqPreset([0, 0, 0, 0, 0]);
     slVolume.value = "100";
     valVolume.textContent = "100%";
+    currentPreset = null;
+    presetCards.forEach(function (c) { c.classList.remove("selected"); });
     sendVolume();
   };
   initRemote();
