@@ -181,35 +181,35 @@
           <button id="btn-sound-close" class="sm-icon-btn" aria-label="ปิด" data-en-aria-label="Close">✕</button>
           <span class="sound-panel-title" data-en="Sound / equalizer">ปรับเสียง</span>
         </div>
-        <div class="sound-slider-group">
-          <div class="sound-slider-label"><span data-en="Volume">เสียง</span><strong id="val-volume">100%</strong></div>
+        <div class="sound-volume-row">
+          <span class="sound-volume-text"><span data-en="Volume">ดังเบา</span> <strong id="val-volume">100%</strong></span>
           <input type="range" id="sl-volume" min="0" max="200" step="1" value="100" aria-label="ดังเบาเสียง" data-en-aria-label="Volume" />
         </div>
         <div class="sound-eq-title"><span data-en="Equalizer">เครื่องปรับแยกย่านเสียง</span></div>
         <div class="sound-band-row">
-          <span class="sound-band-label"><span data-en="60 Hz">60 Hz</span></span>
+          <span class="sound-band-freq" data-en="60 Hz">60 Hz</span>
           <input type="range" id="sl-eq-60" min="-12" max="12" step="1" value="0" aria-label="ปรับย่าน 60 ฮิรตซ์" data-en-aria-label="Adjust 60 Hz" />
-          <strong id="val-eq-60" class="sound-band-val">0 dB</strong>
+          <strong id="val-eq-60" class="sound-band-db">0 dB</strong>
         </div>
         <div class="sound-band-row">
-          <span class="sound-band-label"><span data-en="230 Hz">230 Hz</span></span>
+          <span class="sound-band-freq" data-en="230 Hz">230 Hz</span>
           <input type="range" id="sl-eq-230" min="-12" max="12" step="1" value="0" aria-label="ปรับย่าน 230 ฮิรตซ์" data-en-aria-label="Adjust 230 Hz" />
-          <strong id="val-eq-230" class="sound-band-val">0 dB</strong>
+          <strong id="val-eq-230" class="sound-band-db">0 dB</strong>
         </div>
         <div class="sound-band-row">
-          <span class="sound-band-label"><span data-en="900 Hz">900 Hz</span></span>
+          <span class="sound-band-freq" data-en="900 Hz">900 Hz</span>
           <input type="range" id="sl-eq-900" min="-12" max="12" step="1" value="0" aria-label="ปรับย่าน 900 ฮิรตซ์" data-en-aria-label="Adjust 900 Hz" />
-          <strong id="val-eq-900" class="sound-band-val">0 dB</strong>
+          <strong id="val-eq-900" class="sound-band-db">0 dB</strong>
         </div>
         <div class="sound-band-row">
-          <span class="sound-band-label"><span data-en="3.5 kHz">3.5 kHz</span></span>
+          <span class="sound-band-freq" data-en="3.5 kHz">3.5 kHz</span>
           <input type="range" id="sl-eq-3500" min="-12" max="12" step="1" value="0" aria-label="ปรับย่าน 3.5 กิโลเฮิรตซ์" data-en-aria-label="Adjust 3.5 kHz" />
-          <strong id="val-eq-3500" class="sound-band-val">0 dB</strong>
+          <strong id="val-eq-3500" class="sound-band-db">0 dB</strong>
         </div>
         <div class="sound-band-row">
-          <span class="sound-band-label"><span data-en="12 kHz">12 kHz</span></span>
+          <span class="sound-band-freq" data-en="12 kHz">12 kHz</span>
           <input type="range" id="sl-eq-12000" min="-12" max="12" step="1" value="0" aria-label="ปรับย่าน 12 กิโลเฮิรตซ์" data-en-aria-label="Adjust 12 kHz" />
-          <strong id="val-eq-12000" class="sound-band-val">0 dB</strong>
+          <strong id="val-eq-12000" class="sound-band-db">0 dB</strong>
         </div>
         <div class="sound-presets">
           <button class="chip-btn" data-eq-preset="0,0,0,0,0" data-en="Flat">แบน</button>
@@ -218,7 +218,7 @@
           <button class="chip-btn" data-eq-preset="0,0,0,3,5" data-en="Treble">แหลม</button>
         </div>
         <div class="sound-actions">
-          <button id="btn-sound-reset" data-en="Reset">ค่าเริ่มต้น</button>
+          <button id="btn-sound-reset" data-en="Reset">รีเซ็ต</button>
         </div>
       </div>
     </div>
