@@ -10974,11 +10974,13 @@ ${candidateLine}`;
     document.body.style.overflow = "";
   }
   function sendVolume() {
+    console.log("[JanpengKaraoke] sendVolume called");
     var v = Math.max(0, Math.min(200, Number(slVolume.value || 100))) / 100;
     valVolume.textContent = slVolume.value + "%";
     sendCommand({ type: "VOLUME", volume: v, ts: Date.now() });
   }
   function stepVolume(step) {
+    console.log("[JanpengKaraoke] stepVolume", step);
     var v = Math.max(0, Math.min(200, Number(slVolume.value || 100) + step));
     slVolume.value = String(v);
     valVolume.textContent = v + "%";
